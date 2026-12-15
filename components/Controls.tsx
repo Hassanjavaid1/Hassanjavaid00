@@ -148,47 +148,6 @@ export function ThemeToggle() {
   );
 }
 
-export function CopyEmailButton({
-  email,
-  label = "Copy email",
-  copiedLabel = "Copied",
-  variant = "pill",
-}: {
-  email: string;
-  label?: string;
-  copiedLabel?: string;
-  variant?: "pill" | "hero";
-}) {
-  const { copied, copy } = useCopyState(email);
-
-  const classes =
-    variant === "hero"
-      ? "inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-7 py-3.5 text-sm font-medium text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-border)] hover:text-accent"
-      : "inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-4 py-2 font-mono text-xs tracking-wide text-secondary transition-colors duration-200 hover:border-[var(--accent-border)] hover:text-ink";
-
-  return (
-    <button
-      type="button"
-      onClick={copy}
-      aria-live="polite"
-      title={`Copy ${email}`}
-      className={classes}
-    >
-      {copied ? (
-        <>
-          <CheckIcon />
-          <span className="text-accent">{copiedLabel}</span>
-        </>
-      ) : (
-        <>
-          <CopyIcon />
-          <span>{label}</span>
-        </>
-      )}
-    </button>
-  );
-}
-
 export function CopyEmailAddress({ email }: { email: string }) {
   const { copied, copy } = useCopyState(email);
 

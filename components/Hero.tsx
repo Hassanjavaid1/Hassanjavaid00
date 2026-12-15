@@ -1,5 +1,4 @@
 import { profile } from "../data/portfolio";
-import { CopyEmailButton } from "./Controls";
 
 export function Hero() {
   return (
@@ -35,13 +34,6 @@ export function Hero() {
             <span>Explore Selected Work</span>
             <span aria-hidden="true">↓</span>
           </a>
-
-          <CopyEmailButton
-            email={profile.email}
-            label="Copy Email"
-            copiedLabel="Email Copied"
-            variant="hero"
-          />
 
           <div className="flex items-center gap-5 pl-1 sm:pl-3">
             <a
