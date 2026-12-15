@@ -1,4 +1,4 @@
-import { profile, services } from "../data/portfolio";
+import { services } from "../data/portfolio";
 
 export function Services() {
   return (
@@ -67,14 +67,10 @@ export function Services() {
                 </p>
 
                 <a
-                  href={`mailto:${profile.email}?subject=${encodeURIComponent(
-                    `${service.title} Inquiry`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#contact"
                   className="font-mono text-xs text-accent transition-colors hover:text-[var(--accent-hover)]"
                 >
-                  Discuss project ↗
+                  Discuss project ↓
                 </a>
               </div>
             </article>

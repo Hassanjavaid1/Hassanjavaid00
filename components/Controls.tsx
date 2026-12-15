@@ -1,6 +1,90 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+async function copyToClipboard(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    /* Fallback below */
+  }
+
+  try {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(textarea);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+function useCopyState(text: string) {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  async function copy() {
+    const ok = await copyToClipboard(text);
+    if (!ok) return;
+    setCopied(true);
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setCopied(false), 2000);
+  }
+
+  return { copied, copy };
+}
+
+function CopyIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="var(--accent)"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  );
+}
 
 export function ThemeToggle() {
   const [dark, setDark] = useState(true);
@@ -64,106 +148,75 @@ export function ThemeToggle() {
   );
 }
 
-export function EmailLink({
+export function CopyEmailButton({
   email,
-  className = "",
+  label = "Copy email",
+  copiedLabel = "Copied",
+  variant = "pill",
 }: {
   email: string;
-  className?: string;
+  label?: string;
+  copiedLabel?: string;
+  variant?: "pill" | "hero";
 }) {
-  return (
-    <a
-      href={`mailto:${email}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      title={`Email ${email}`}
-      className={className}
-    >
-      {email}
-    </a>
-  );
-}
+  const { copied, copy } = useCopyState(email);
 
-export function CopyEmailButton({ email }: { email: string }) {
-  const [copied, setCopied] = useState(false);
-
-  async function handleCopy() {
-    let copiedOk = false;
-
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(email);
-        copiedOk = true;
-      }
-    } catch {
-      copiedOk = false;
-    }
-
-    if (!copiedOk) {
-      try {
-        const textarea = document.createElement("textarea");
-        textarea.value = email;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-        copiedOk = document.execCommand("copy");
-        document.body.removeChild(textarea);
-      } catch {
-        copiedOk = false;
-      }
-    }
-
-    if (copiedOk) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  }
+  const classes =
+    variant === "hero"
+      ? "inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-7 py-3.5 text-sm font-medium text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-border)] hover:text-accent"
+      : "inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-4 py-2 font-mono text-xs tracking-wide text-secondary transition-colors duration-200 hover:border-[var(--accent-border)] hover:text-ink";
 
   return (
     <button
       type="button"
-      onClick={handleCopy}
+      onClick={copy}
       aria-live="polite"
-      className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-4 py-2 font-mono text-xs tracking-wide text-secondary transition-colors duration-200 hover:border-[var(--accent-border)] hover:text-ink"
+      title={`Copy ${email}`}
+      className={classes}
     >
       {copied ? (
         <>
-          <svg
-            width="13"
-            height="13"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="var(--accent)"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-          <span className="text-accent">Copied</span>
+          <CheckIcon />
+          <span className="text-accent">{copiedLabel}</span>
         </>
       ) : (
         <>
-          <svg
-            width="13"
-            height="13"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-          </svg>
-          <span>Copy email</span>
+          <CopyIcon />
+          <span>{label}</span>
         </>
       )}
+    </button>
+  );
+}
+
+export function CopyEmailAddress({ email }: { email: string }) {
+  const { copied, copy } = useCopyState(email);
+
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-live="polite"
+      title={`Copy ${email}`}
+      className="group inline-flex flex-wrap items-center gap-4 text-left"
+    >
+      <span className="font-serif text-[1.22rem] tracking-tight text-ink underline decoration-[var(--accent-border)] decoration-2 underline-offset-8 transition-colors duration-200 group-hover:text-accent sm:text-2xl md:text-3xl">
+        {email}
+      </span>
+
+      <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-4 py-2 font-mono text-xs tracking-wide text-secondary transition-colors duration-200 group-hover:border-[var(--accent-border)] group-hover:text-ink">
+        {copied ? (
+          <>
+            <CheckIcon />
+            <span className="text-accent">Copied</span>
+          </>
+        ) : (
+          <>
+            <CopyIcon />
+            <span>Copy</span>
+          </>
+        )}
+      </span>
     </button>
   );
 }

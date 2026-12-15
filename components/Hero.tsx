@@ -1,4 +1,5 @@
 import { profile } from "../data/portfolio";
+import { CopyEmailButton } from "./Controls";
 
 export function Hero() {
   return (
@@ -35,15 +36,12 @@ export function Hero() {
             <span aria-hidden="true">↓</span>
           </a>
 
-          <a
-            href={`mailto:${profile.email}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-7 py-3.5 text-sm font-medium text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-border)] hover:text-accent"
-          >
-            <span>Email Me Directly</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+          <CopyEmailButton
+            email={profile.email}
+            label="Copy Email"
+            copiedLabel="Email Copied"
+            variant="hero"
+          />
 
           <div className="flex items-center gap-5 pl-1 sm:pl-3">
             <a

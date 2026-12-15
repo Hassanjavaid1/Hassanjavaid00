@@ -1,5 +1,5 @@
 import { profile } from "../data/portfolio";
-import { CopyEmailButton, EmailLink } from "./Controls";
+import { CopyEmailAddress } from "./Controls";
 
 export function Contact() {
   return (
@@ -24,18 +24,14 @@ export function Contact() {
               Let&apos;s work <em className="italic text-accent">together</em>.
             </h2>
             <p className="mt-5 text-base leading-[1.75] text-secondary sm:text-lg">
-              Have a custom web app or WordPress build in mind? Send me an email
-              directly.
+              Have a custom web app or WordPress build in mind? Click below to
+              copy my email address.
             </p>
           </div>
 
           <div className="mt-10 flex flex-col gap-6 border-t border-rule pt-8 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-wrap items-center gap-4">
-              <EmailLink
-                email={profile.email}
-                className="font-serif text-[1.22rem] tracking-tight text-ink underline decoration-[var(--accent-border)] decoration-2 underline-offset-8 transition-colors duration-200 hover:text-accent sm:text-2xl md:text-3xl"
-              />
-              <CopyEmailButton email={profile.email} />
+            <div>
+              <CopyEmailAddress email={profile.email} />
             </div>
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
