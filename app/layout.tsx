@@ -29,10 +29,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://hassanjavaid.vercel.app"),
   title: `${profile.name} — ${profile.role}`,
   description:
-    "Full-stack developer building React, Next.js, Node.js, MySQL, and WordPress websites.",
+    "Full Stack developer building React, Next.js, Node.js, MySQL, and WordPress websites.",
   keywords: [
     "Hassan Javaid",
-    "Full-stack Developer",
+    "Full Stack Developer",
     "React Developer",
     "Next.js Developer",
     "Node.js",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${profile.name} — ${profile.role}`,
     description:
-      "Full-stack web applications, REST APIs, and tailored WordPress development by Hassan Javaid.",
+      "Full Stack web applications, REST APIs, and tailored WordPress development by Hassan Javaid.",
     url: "https://hassanjavaid.vercel.app",
     siteName: profile.name,
     locale: "en_US",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${profile.name} — ${profile.role}`,
     description:
-      "Full-stack web applications, REST APIs, and tailored WordPress development by Hassan Javaid.",
+      "Full Stack web applications, REST APIs, and tailored WordPress development by Hassan Javaid.",
   },
   robots: {
     index: true,

@@ -48,13 +48,13 @@ export type ToolkitGroup = {
 
 export const profile = {
   name: "Hassan Javaid",
-  role: "Full-Stack Developer",
+  role: "Full Stack Developer",
   availability: "Open to work",
   email: "hassanjavaid159@gmail.com",
   github: "https://github.com/Hassanjavaid1",
   linkedin: "https://www.linkedin.com/in/hassan-javaid159/",
   linkedinLabel: "LinkedIn @hassan-javaid159",
-  headlineLead: "Full-stack web apps &",
+  headlineLead: "Full Stack web apps &",
   headlineEmphasis: "WordPress",
   headlineTail: "builds, shipped end to end.",
   intro:
@@ -147,7 +147,7 @@ export const services: ServiceCategory[] = [
     title: "Custom Development",
     subtitle: "Web apps & REST APIs",
     description:
-      "Full-stack applications built with React, Next.js, TypeScript, Node.js, and MySQL—from UI components to database queries.",
+      "Full Stack applications built with React, Next.js, TypeScript, Node.js, and MySQL—from UI components to database queries.",
     deliverables: [
       "React & Next.js interfaces in TypeScript",
       "Node.js & Express REST APIs",
