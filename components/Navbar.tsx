@@ -42,13 +42,13 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-[4.5rem] max-w-[1160px] items-center justify-between gap-4 px-6 sm:px-10 lg:px-12">
-        <a
-          href="#page-top"
+        <div
+          
           className="inline-flex items-baseline gap-1.5 font-serif text-xl font-medium tracking-tight text-ink transition-opacity hover:opacity-85 sm:text-[1.35rem]"
         >
           <span>{profile.name}</span>
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-        </a>
+        </div>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
           {navItems.map((item) => (
