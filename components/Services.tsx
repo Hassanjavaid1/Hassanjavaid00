@@ -72,6 +72,8 @@ export function Services() {
                   href={`mailto:${profile.email}?subject=${encodeURIComponent(
                     `${service.title} Inquiry`
                   )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="font-mono text-xs text-accent transition-colors hover:text-[var(--accent-hover)]"
                 >
                   Discuss project ↗

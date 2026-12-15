@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import {
-  profile,
   projectCategories,
   projects,
   type Project,
@@ -96,35 +95,10 @@ export function SelectedWork() {
                 </div>
 
                 <div className="flex flex-1 flex-col p-7 sm:p-9">
-                  <div className="flex items-center justify-between gap-4">
+                  <div>
                     <span className="font-mono text-xs tracking-[0.14em] text-accent">
                       {project.index} · {project.categoryLabel}
                     </span>
-
-                    <div className="flex items-center gap-3">
-                      {project.repoUrl && (
-                        <a
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${project.name} source code on GitHub`}
-                          className="font-mono text-xs text-muted transition-colors hover:text-ink"
-                        >
-                          Code ↗
-                        </a>
-                      )}
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Visit ${project.name} live application`}
-                          className="font-mono text-xs text-accent transition-colors hover:text-[var(--accent-hover)]"
-                        >
-                          Live ↗
-                        </a>
-                      )}
-                    </div>
                   </div>
 
                   <h3 className="mt-4 font-serif text-2xl font-normal tracking-tight text-ink sm:text-[1.85rem]">
@@ -176,56 +150,58 @@ export function SelectedWork() {
                       <span aria-hidden="true">→</span>
                     </button>
 
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-xs text-secondary transition-colors hover:text-ink"
-                      >
-                        <span>Visit Project</span>
-                        <span
-                          aria-hidden="true"
-                          className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    <div className="flex items-center gap-4">
+                      {project.repoUrl && (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.name} source code on GitHub`}
+                          className="font-mono text-xs text-muted transition-colors hover:text-ink"
                         >
-                          ↗
-                        </span>
-                      </a>
-                    )}
+                          Source Code ↗
+                        </a>
+                      )}
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Visit ${project.name} live application`}
+                          className="inline-flex items-center gap-1.5 font-mono text-xs text-secondary transition-colors hover:text-accent"
+                        >
+                          <span>Live</span>
+                          <span
+                            aria-hidden="true"
+                            className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                          >
+                            ↗
+                          </span>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </article>
             ))}
           </div>
         ) : (
-          <div className="surface-card mt-14 rounded-2xl p-8 sm:p-12">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
-              // WordPress Showcase Track
-            </p>
-            <h3 className="mt-4 font-serif text-2xl font-normal text-ink sm:text-3xl">
-              WordPress demonstration projects are ready to be featured here.
-            </h3>
-            <p className="mt-4 max-w-2xl text-base leading-[1.75] text-secondary">
-              This portfolio is structured to organize both Custom Development
-              applications and WordPress demonstration builds side by side. Reach
-              out directly if you would like to collaborate on a WordPress build
-              or subcontracting engagement.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <button
-                type="button"
-                onClick={() => setActiveCategory("all")}
-                className="inline-flex items-center gap-2 rounded-full border border-rule bg-canvas px-5 py-2.5 font-mono text-xs text-ink transition-colors hover:border-[var(--accent-border)]"
-              >
-                ← View Custom Development Work
-              </button>
-              <a
-                href={`mailto:${profile.email}?subject=WordPress%20Development%20Inquiry`}
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-mono text-xs font-medium text-accentInk transition-colors hover:bg-[var(--accent-hover)]"
-              >
-                Inquire via Email ↗
-              </a>
+          <div className="surface-card mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl p-8 sm:flex-row sm:items-center sm:p-10">
+            <div>
+              <h3 className="font-serif text-2xl font-normal text-ink sm:text-3xl">
+                No projects found
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-secondary">
+                No projects have been added to this category yet.
+              </p>
             </div>
+            <button
+              type="button"
+              onClick={() => setActiveCategory("all")}
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-rule bg-canvas px-5 py-2.5 font-mono text-xs text-ink transition-colors hover:border-[var(--accent-border)]"
+            >
+              ← View All Work
+            </button>
           </div>
         )}
       </div>

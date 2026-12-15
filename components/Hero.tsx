@@ -37,6 +37,8 @@ export function Hero() {
 
           <a
             href={`mailto:${profile.email}`}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-7 py-3.5 text-sm font-medium text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-border)] hover:text-accent"
           >
             <span>Email Me Directly</span>

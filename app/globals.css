@@ -121,11 +121,11 @@ body {
 /* Theme toggle animation */
 .theme-toggle-icon {
   display: inline-flex;
-  transition: transform 0.35s var(--ease);
+  transition: transform 0.25s var(--ease);
 }
 
-.theme-toggle[aria-pressed="false"] .theme-toggle-icon {
-  transform: rotate(180deg);
+.theme-toggle:active .theme-toggle-icon {
+  transform: scale(0.9);
 }
 
 /* Status indicator pulse */
