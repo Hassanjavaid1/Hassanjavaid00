@@ -22,10 +22,6 @@ export function Experience() {
             >
               Where I&apos;ve <em className="italic text-accent">worked</em>.
             </h2>
-            <p className="mt-4 max-w-md text-base leading-[1.7] text-secondary">
-              Professional roles contributing to production frontend and
-              full-stack web software.
-            </p>
           </div>
 
           <div className="relative pl-7 sm:pl-9">
@@ -39,7 +35,7 @@ export function Experience() {
                 <article
                   key={`${job.company}-${job.dates}`}
                   data-reveal
-                  className={`group relative flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between ${
+                  className={`group relative ${
                     idx === 0 ? "pb-9 pt-1" : "py-9"
                   }`}
                 >
@@ -48,17 +44,23 @@ export function Experience() {
                     className="absolute -left-7 top-2.5 h-2.5 w-2.5 rounded-full border-2 border-accent bg-canvas transition-transform duration-200 group-hover:scale-125 sm:-left-9"
                   />
 
-                  <div>
-                    <h3 className="font-serif text-2xl font-normal tracking-tight text-ink transition-transform duration-300 group-hover:translate-x-1 sm:text-[1.75rem]">
-                      {job.company}
-                    </h3>
-                    <p className="mt-1.5 text-base text-secondary">
-                      {job.role}
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+                    <div>
+                      <h3 className="font-serif text-2xl font-normal tracking-tight text-ink transition-transform duration-300 group-hover:translate-x-1 sm:text-[1.75rem]">
+                        {job.company}
+                      </h3>
+                      <p className="mt-1 text-base font-medium text-ink/90">
+                        {job.role}
+                      </p>
+                    </div>
+
+                    <p className="font-mono text-xs tracking-wide text-muted transition-colors duration-200 group-hover:text-ink sm:text-[13px]">
+                      {job.dates}
                     </p>
                   </div>
 
-                  <p className="font-mono text-xs tracking-wide text-muted transition-colors duration-200 group-hover:text-ink sm:text-[13px]">
-                    {job.dates}
+                  <p className="mt-3 max-w-xl text-[15px] leading-[1.7] text-secondary">
+                    {job.summary}
                   </p>
                 </article>
               ))}

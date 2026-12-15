@@ -16,12 +16,10 @@ export function Services() {
             id="services-heading"
             className="mt-4 font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]"
           >
-            Two focused ways we can{" "}
-            <em className="italic text-accent">work together</em>.
+            What I <em className="italic text-accent">build</em>.
           </h2>
           <p className="mt-4 text-base leading-[1.7] text-secondary sm:text-lg">
-            Available for direct freelance projects and agency subcontracting
-            across custom web engineering and WordPress builds.
+            Available for freelance projects and agency subcontracting.
           </p>
         </div>
 

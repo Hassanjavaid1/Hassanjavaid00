@@ -38,7 +38,7 @@ export type ExperienceItem = {
   company: string;
   role: string;
   dates: string;
-  type?: string;
+  summary: string;
 };
 
 export type ToolkitGroup = {
@@ -48,28 +48,17 @@ export type ToolkitGroup = {
 
 export const profile = {
   name: "Hassan Javaid",
-  role: "Full-stack Developer",
-  location: "Karachi · Remote",
+  role: "Full-Stack Developer",
   availability: "Open to work",
   email: "hassanjavaid159@gmail.com",
   github: "https://github.com/Hassanjavaid1",
   linkedin: "https://www.linkedin.com/in/hassan-javaid159/",
   linkedinLabel: "LinkedIn @hassan-javaid159",
-  headlineLead: "Building",
-  headlineEmphasis: "simple, intuitive",
-  headlineTail: "web systems.",
+  headlineLead: "Full-stack web apps &",
+  headlineEmphasis: "WordPress",
+  headlineTail: "builds, shipped end to end.",
   intro:
-    "I turn complex ideas into simple, intuitive experiences backed by reliable APIs and thoughtfully designed systems.",
-  coreStack: [
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Node.js",
-    "Express",
-    "MySQL",
-    "Tailwind CSS",
-    "WordPress",
-  ],
+    "I build React and Next.js interfaces, Node.js and MySQL backends, and responsive WordPress sites for founders, teams, and agencies.",
 };
 
 export const projectCategories: { id: "all" | ProjectCategory; label: string }[] = [
@@ -85,11 +74,11 @@ export const projects: Project[] = [
     name: "ImagingHub",
     category: "custom",
     categoryLabel: "Custom Development",
-    tagline: "Image hosting and on-demand transformations.",
+    tagline: "Image hosting with URL-driven resizing and format conversion.",
     summary:
-      "A full-stack image hosting and processing platform built for instant uploads, durable object storage, and URL-parameter image transformations without requiring user signup.",
+      "Upload an image once and serve resized, compressed, or format-converted versions directly from URL query parameters—no signup required.",
     image: "/projects/imaginghub.png",
-    alt: "ImagingHub dark web application showing drag-and-drop image upload interface and Sharp transformation banner",
+    alt: "ImagingHub web app showing drag-and-drop image upload and URL transformation controls",
     stack: [
       "React",
       "TypeScript",
@@ -105,16 +94,16 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/Hassanjavaid1/imagingHub101",
     caseStudy: {
       overview:
-        "ImagingHub lets visitors upload images once and serve resized, compressed, or format-converted assets directly from clean URL parameters.",
+        "ImagingHub gives developers and users instant image hosting with live URL transformations—upload once, then adjust dimensions, compression, or format on demand.",
       problem:
-        "Standard upload flows often require account onboarding or manual re-exporting whenever an application needs different image dimensions or modern formats.",
+        "Quickly hosting and resizing assets usually forces account creation or manually exporting multiple sizes before uploading.",
       architecture:
-        "A React + TypeScript frontend communicates with a Node.js and Express API backed by MySQL for media records and Cloudflare R2 (via the AWS S3 SDK) for object storage. Sharp processes transform requests on the fly.",
+        "A React and TypeScript client talks to a Node.js/Express API backed by MySQL for upload records and Cloudflare R2 (via the AWS S3 SDK) for object storage, with Sharp processing image transforms on request.",
       highlights: [
-        "On-the-fly width, height, quality, and format transforms (WebP, JPEG, PNG, AVIF, TIFF, GIF) via ?w, ?h, ?q, and ?f query parameters.",
-        "Anonymous user-scoped upload history and deletion powered by X-User-Id header tracking—no signup barrier.",
-        "Interactive transformation playground so users can test dimensions, compression, and output formats before copying the asset URL.",
-        "Full upload, history retrieval, and object deletion pipeline across MySQL and Cloudflare R2.",
+        "Real-time width, height, quality, and format transforms (WebP, JPEG, PNG, AVIF, TIFF, GIF) via ?w, ?h, ?q, and ?f query parameters.",
+        "Session-scoped upload history and deletion using an X-User-Id header—zero onboarding friction.",
+        "Built-in URL playground to preview size, quality, and format settings before copying the asset link.",
+        "End-to-end upload, history retrieval, and R2 + MySQL cleanup on delete.",
       ],
       deployment: "Frontend on Vercel · API on Render · Object storage on Cloudflare R2",
     },
@@ -125,26 +114,26 @@ export const projects: Project[] = [
     name: "Linkify",
     category: "custom",
     categoryLabel: "Custom Development",
-    tagline: "Short links with a history of every link you create.",
+    tagline: "URL shortener with persistent link history and click tracking.",
     summary:
-      "A full-stack URL shortening service focused on fast link generation, duplicate detection, and persistent click tracking backed by MySQL.",
+      "Turn long URLs into short links backed by MySQL, with duplicate detection, one-click copy, and persistent click tracking.",
     image: "/projects/linkify.png",
-    alt: "Linkify web application displaying the URL input bar and short-link click history table",
+    alt: "Linkify web app displaying URL shortening input and click history table",
     stack: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "MySQL"],
     liveUrl: "https://linkify-shortener.vercel.app/",
     repoUrl: "https://github.com/Hassanjavaid1/url_shortener",
     caseStudy: {
       overview:
-        "Linkify converts long URLs into shareable short links while keeping a persistent, per-session history table with click analytics and creation timestamps.",
+        "Linkify shortens long links and preserves a searchable history table showing every original link, short code, click count, and creation date.",
       problem:
-        "Many lightweight link shorteners behave as stateless demos or lose track of previously shortened URLs once a visitor leaves the page.",
+        "Simple URL shorteners often drop history after a refresh or skip tracking how many times a link is visited.",
       architecture:
-        "A React frontend paired with an Express REST API and MySQL database handles URL validation, duplicate checks, unique short-code generation, and atomic redirect click counting.",
+        "A React frontend paired with an Express REST API and MySQL database manages URL validation, duplicate checks, unique short-code generation, and redirect click updates.",
       highlights: [
-        "Collision-safe short-link generation with duplicate URL detection scoped per user identifier.",
-        "Persistent MySQL storage tracking original URLs, short codes, click counts, and creation dates.",
-        "Dedicated redirect endpoint that updates click counters before forwarding visitors to the target URL.",
-        "Responsive link history view with one-click clipboard copy and toast feedback.",
+        "Collision-safe short-code generation with per-user duplicate URL detection.",
+        "Persistent MySQL table storing original URLs, short links, click counts, and timestamps.",
+        "Redirect endpoint that increments click counts atomically before forwarding visitors.",
+        "Responsive history table with one-click clipboard copy and validation feedback.",
       ],
       deployment: "Frontend on Vercel · Backend API on Render · Database on MySQL",
     },
@@ -156,31 +145,31 @@ export const services: ServiceCategory[] = [
     number: "01",
     slug: "custom",
     title: "Custom Development",
-    subtitle: "Full-stack applications & APIs",
+    subtitle: "Web apps & REST APIs",
     description:
-      "End-to-end web applications engineered with React, Next.js, TypeScript, Node.js, and SQL databases—focused on clean architecture, responsive interfaces, and dependable REST backends.",
+      "Full-stack applications built with React, Next.js, TypeScript, Node.js, and MySQL—from UI components to database queries.",
     deliverables: [
-      "Responsive React & Next.js interfaces in TypeScript",
-      "RESTful APIs with Node.js & Express",
-      "Relational database schemas & queries in MySQL / SQL",
-      "Interactive utilities, dashboards & media workflows",
+      "React & Next.js interfaces in TypeScript",
+      "Node.js & Express REST APIs",
+      "MySQL schemas, queries & data workflows",
+      "Feature builds & frontend/backend subcontracting",
     ],
-    idealFor: "Startups, founders, and teams needing custom web software or frontend/backend subcontracting.",
+    idealFor: "Product teams, founders, and agencies needing custom full-stack engineering.",
   },
   {
     number: "02",
     slug: "wordpress",
     title: "WordPress Development",
-    subtitle: "Tailored sites & dependable delivery",
+    subtitle: "Custom layouts & maintenance",
     description:
-      "Clean, responsive WordPress builds designed for solo businesses, agencies, and subcontractors who need structured content, accessible layouts, and reliable site maintenance.",
+      "Responsive WordPress websites built for businesses and agencies—structured for fast loading, search readiness, and easy updates.",
     deliverables: [
       "Custom page layouts & responsive theme styling",
-      "Clean navigation, content architecture & landing pages",
-      "Technical SEO structure & performance-minded setup",
-      "Subcontracting support for ongoing client updates",
+      "Site navigation, content structure & landing pages",
+      "On-page SEO & speed optimization",
+      "Subcontracting support & ongoing updates",
     ],
-    idealFor: "Businesses and agency partners looking for fast, maintainable WordPress websites.",
+    idealFor: "Businesses and agency partners looking for fast, maintainable WordPress sites.",
   },
 ];
 
@@ -189,19 +178,23 @@ export const experience: ExperienceItem[] = [
     company: "Techelix",
     role: "Full Stack Developer",
     dates: "Oct 2025 – Aug 2026",
+    summary:
+      "Worked as a full-stack developer on the Spark membership revamp, taking it from design through development.",
   },
   {
     company: "CBS Pakistan",
     role: "Frontend Developer Intern",
     dates: "Nov 2024 – Feb 2025",
+    summary:
+      "Worked as a frontend developer intern on the company website.",
   },
 ];
 
 export const about = {
-  heading: "Thoughtful engineering across frontend, APIs, and the web.",
+  heading: "Building across the full stack, without the extra layers.",
   paragraphs: [
-    "I'm Hassan Javaid, a full-stack developer based in Karachi working remotely with clients and product teams. I focus on turning complex technical requirements into calm, intuitive interfaces backed by solid API and database architecture.",
-    "Available for freelance engagements and subcontracting across both custom React/Next.js/Node.js web applications and WordPress builds.",
+    "I'm Hassan Javaid, a full-stack developer focused on React, Next.js, Node.js, and MySQL, alongside WordPress builds. At Techelix, I took the Spark membership revamp from design to development, after starting out on the company website during my internship at CBS Pakistan.",
+    "I prefer straightforward code, fast interfaces, and clear communication—working independently on freelance builds or alongside teams as a subcontractor.",
   ],
   toolkit: [
     {

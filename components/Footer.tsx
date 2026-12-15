@@ -17,7 +17,7 @@ export function Footer() {
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-6">
           <p className="font-mono text-xs text-muted">
-            © {year} {profile.name} · {profile.location}
+            © {year} {profile.name}
           </p>
 
           <a

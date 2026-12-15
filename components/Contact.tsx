@@ -13,28 +13,20 @@ export function Contact() {
           data-reveal
           className="surface-card rounded-2xl p-8 sm:p-12 lg:p-14"
         >
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-                05 / Contact
-              </p>
-              <h2
-                id="contact-heading"
-                className="mt-4 font-serif text-3xl font-normal leading-[1.15] tracking-tight text-ink sm:text-4xl lg:text-5xl"
-              >
-                Open for freelance &{" "}
-                <em className="italic text-accent">subcontracting</em>.
-              </h2>
-              <p className="mt-5 text-base leading-[1.75] text-secondary sm:text-lg">
-                Have a custom web application or WordPress build in mind? Send
-                an email directly—no forms or extra steps.
-              </p>
-            </div>
-
-            <span className="inline-flex shrink-0 items-center gap-2.5 self-start whitespace-nowrap rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-2 font-mono text-xs text-ink lg:self-auto">
-              <span className="status-dot" aria-hidden="true" />
-              <span>{profile.availability} · {profile.location}</span>
-            </span>
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
+              05 / Contact
+            </p>
+            <h2
+              id="contact-heading"
+              className="mt-4 font-serif text-3xl font-normal leading-[1.15] tracking-tight text-ink sm:text-4xl lg:text-5xl"
+            >
+              Let&apos;s work <em className="italic text-accent">together</em>.
+            </h2>
+            <p className="mt-5 text-base leading-[1.75] text-secondary sm:text-lg">
+              Have a custom web app or WordPress build in mind? Send me an email
+              directly.
+            </p>
           </div>
 
           <div className="mt-10 flex flex-col gap-6 border-t border-rule pt-8 md:flex-row md:items-center md:justify-between">

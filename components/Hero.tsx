@@ -10,7 +10,7 @@ export function Hero() {
 
       <div className="mx-auto max-w-[1160px] px-6 sm:px-10 lg:px-12">
         <p className="hero-stagger hero-stagger-1 font-mono text-xs uppercase tracking-[0.18em] text-accent sm:text-[13px]">
-          // {profile.role} · {profile.location}
+          // {profile.role}
         </p>
 
         <h1
@@ -62,27 +62,6 @@ export function Hero() {
             >
               LinkedIn ↗
             </a>
-          </div>
-        </div>
-
-        <div className="hero-stagger hero-stagger-5 mt-16 border-t border-rule pt-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
-              Core Stack
-            </span>
-            <ul
-              aria-label="Core technologies"
-              className="flex flex-wrap gap-2.5"
-            >
-              {profile.coreStack.map((tech) => (
-                <li
-                  key={tech}
-                  className="rounded-md border border-rule bg-surface px-3 py-1.5 font-mono text-xs text-secondary"
-                >
-                  {tech}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>

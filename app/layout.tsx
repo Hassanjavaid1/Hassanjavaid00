@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://hassanjavaid.vercel.app"),
   title: `${profile.name} — ${profile.role}`,
   description:
-    "Hassan Javaid is a full-stack developer based in Karachi building custom React, Next.js, Node.js, and WordPress web experiences.",
+    "Full-stack developer building React, Next.js, Node.js, MySQL, and WordPress websites.",
   keywords: [
     "Hassan Javaid",
     "Full-stack Developer",
@@ -38,7 +38,6 @@ export const metadata: Metadata = {
     "Node.js",
     "TypeScript",
     "WordPress Development",
-    "Karachi",
   ],
   authors: [{ name: profile.name, url: "https://github.com/Hassanjavaid1" }],
   openGraph: {

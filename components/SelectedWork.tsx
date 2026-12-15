@@ -39,12 +39,10 @@ export function SelectedWork() {
               id="work-heading"
               className="mt-4 font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]"
             >
-              Deployed systems &{" "}
-              <em className="italic text-accent">case studies</em>.
+              Selected <em className="italic text-accent">work</em>.
             </h2>
             <p className="mt-4 text-base leading-[1.7] text-secondary sm:text-lg">
-              Full-stack web applications engineered end to end, alongside a
-              structure ready for upcoming WordPress client showcases.
+              Deployed full-stack web applications and technical case studies.
             </p>
           </div>
 
@@ -108,21 +106,6 @@ export function SelectedWork() {
                   <p className="mt-3 text-[15px] leading-[1.75] text-secondary">
                     {project.summary}
                   </p>
-
-                  <ul className="mt-6 space-y-2 border-t border-rule pt-5">
-                    {project.caseStudy.highlights.slice(0, 2).map((highlight) => (
-                      <li
-                        key={highlight}
-                        className="flex items-start gap-2.5 text-sm leading-[1.6] text-secondary"
-                      >
-                        <span
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                          aria-hidden="true"
-                        />
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
 
                   <div className="mt-7 flex flex-wrap gap-2">
                     {project.stack.slice(0, 6).map((tech) => (
