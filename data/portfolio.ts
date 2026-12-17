@@ -69,8 +69,46 @@ export const projectCategories: { id: "all" | ProjectCategory; label: string }[]
 
 export const projects: Project[] = [
   {
-    id: "imaginghub",
+    id: "edge-solar",
     index: "01",
+    name: "Edge Solar",
+    category: "custom",
+    categoryLabel: "Custom Development",
+    tagline: "Residential solar & LFP battery platform with live savings calculator.",
+    summary:
+      "Concept build for a residential solar and home battery brand featuring a multi-currency savings calculator, 4-step quote configurator, and 24/7 power-flow simulator.",
+    image: "/projects/edgesolar.png",
+    alt: "Edge Solar homepage showing floating frosted-glass navigation, golden-hour solar installer hero, and electric lime estimate CTAs",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Zod",
+      "Next.js API Routes",
+      "JSON-LD SEO",
+    ],
+    liveUrl: "https://edgesolar.vercel.app/",
+    repoUrl: "https://github.com/Hassanjavaid1/edgeSolar",
+    caseStudy: {
+      overview:
+        "Concept Build · Clean Energy & Home Services. Edge Solar is a conversion-focused multi-page marketing and lead-generation site designed to turn residential visitors into qualified solar and battery consultation bookings.",
+      problem:
+        "Most local energy and home-service sites rely on slow static brochures and generic contact forms, forcing homeowners to call just to understand rough system sizing or battery backup value.",
+      architecture:
+        "Built with Next.js App Router, TypeScript, and Tailwind CSS across six dedicated routes (/, /solutions, /installations, /estimate, /about, /contact), backed by Zod-validated Next.js API Route Handlers (/api/estimate, /api/contact), next/image optimization, sitemap/robots generation, and HomeAndConstructionBusiness JSON-LD.",
+      highlights: [
+        "Interactive Solar + Battery Savings Calculator with live USD/EUR/GBP currency switching, monthly bill slider, battery toggle, and instant kW sizing, bill-offset, and 25-year savings projections.",
+        "4-step glassmorphic Estimate Configurator synced live to a System Preview card with animated SVG energy-flow routing and instant server-side proposal confirmation.",
+        "Interactive 24/7 Power Flow Simulator on /solutions demonstrating Sunny Day, Evening Peak, and 0ms Grid Outage switchover scenarios.",
+        "Filterable residential installations showcase with engineering spec modals and an interactive FAQ accordion.",
+      ],
+      deployment: "Full-stack Next.js App Router & API Routes deployed on Vercel",
+    },
+  },
+  {
+    id: "imaginghub",
+    index: "02",
     name: "ImagingHub",
     category: "custom",
     categoryLabel: "Custom Development",
@@ -106,36 +144,6 @@ export const projects: Project[] = [
         "End-to-end upload, history retrieval, and R2 + MySQL cleanup on delete.",
       ],
       deployment: "Frontend on Vercel · API on Render · Object storage on Cloudflare R2",
-    },
-  },
-  {
-    id: "linkify",
-    index: "02",
-    name: "Linkify",
-    category: "custom",
-    categoryLabel: "Custom Development",
-    tagline: "URL shortener with persistent link history and click tracking.",
-    summary:
-      "Turn long URLs into short links backed by MySQL, with duplicate detection, one-click copy, and persistent click tracking.",
-    image: "/projects/linkify.png",
-    alt: "Linkify web app displaying URL shortening input and click history table",
-    stack: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "MySQL"],
-    liveUrl: "https://linkify-shortener.vercel.app/",
-    repoUrl: "https://github.com/Hassanjavaid1/url_shortener",
-    caseStudy: {
-      overview:
-        "Linkify shortens long links and preserves a searchable history table showing every original link, short code, click count, and creation date.",
-      problem:
-        "Simple URL shorteners often drop history after a refresh or skip tracking how many times a link is visited.",
-      architecture:
-        "A React frontend paired with an Express REST API and MySQL database manages URL validation, duplicate checks, unique short-code generation, and redirect click updates.",
-      highlights: [
-        "Collision-safe short-code generation with per-user duplicate URL detection.",
-        "Persistent MySQL table storing original URLs, short links, click counts, and timestamps.",
-        "Redirect endpoint that increments click counts atomically before forwarding visitors.",
-        "Responsive history table with one-click clipboard copy and validation feedback.",
-      ],
-      deployment: "Frontend on Vercel · Backend API on Render · Database on MySQL",
     },
   },
 ];
