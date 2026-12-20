@@ -46,11 +46,19 @@ export type ToolkitGroup = {
   items: string[];
 };
 
+export type WorkflowHighlight = {
+  index: string;
+  title: string;
+  description: string;
+};
+
 export const profile = {
   name: "Hassan Javaid",
   role: "Full Stack Developer",
   availability: "Open to work",
   email: "hassanjavaid159@gmail.com",
+  whatsappMessage:
+    "Hi Hassan, I visited your portfolio and would like to discuss a project.",
   github: "https://github.com/Hassanjavaid1",
   linkedin: "https://www.linkedin.com/in/hassan-javaid159/",
   linkedinLabel: "LinkedIn @hassan-javaid159",
@@ -60,6 +68,18 @@ export const profile = {
   intro:
     "I build React and Next.js interfaces, Node.js and MySQL backends, and responsive WordPress sites for founders, teams, and agencies.",
 };
+
+export function getWhatsAppUrl(): string | null {
+  const number = (
+    process.env.NEXT_WHATSAPP_NUMBER ??
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ??
+    ""
+  ).replace(/\D/g, "");
+  if (!number) return null;
+  return `https://wa.me/${number}?text=${encodeURIComponent(
+    profile.whatsappMessage
+  )}`;
+}
 
 export const projectCategories: { id: "all" | ProjectCategory; label: string }[] = [
   { id: "all", label: "All Work" },
@@ -178,6 +198,33 @@ export const services: ServiceCategory[] = [
       "Subcontracting support & ongoing updates",
     ],
     idealFor: "Businesses and agency partners looking for fast, maintainable WordPress sites.",
+  },
+];
+
+export const workflowHighlights: WorkflowHighlight[] = [
+  {
+    index: "01",
+    title: "Freelance & White-Label (NDA)",
+    description:
+      "Hire me directly as your freelance developer, or plug me into your agency silently under NDA and non-solicitation.",
+  },
+  {
+    index: "02",
+    title: "Figma-to-Code Fidelity",
+    description:
+      "Responsive builds that follow your design system, spacing, and typography cleanly across desktop and mobile.",
+  },
+  {
+    index: "03",
+    title: "Staging Preview First",
+    description:
+      "Every build or fix ships to a live staging URL for review and QA before anything goes live on production.",
+  },
+  {
+    index: "04",
+    title: "Fast Turnaround",
+    description:
+      "48–72h turnaround on landing pages, speed fixes, and small tickets, with clear milestones on full builds.",
   },
 ];
 

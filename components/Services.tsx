@@ -1,4 +1,4 @@
-import { services } from "../data/portfolio";
+import { services, workflowHighlights } from "../data/portfolio";
 
 export function Services() {
   return (
@@ -19,7 +19,8 @@ export function Services() {
             What I <em className="italic text-accent">build</em>.
           </h2>
           <p className="mt-4 text-base leading-[1.7] text-secondary sm:text-lg">
-            Available for freelance projects and agency subcontracting.
+            Available for direct freelance projects and white-label agency
+            partnerships.
           </p>
         </div>
 
@@ -75,6 +76,42 @@ export function Services() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div
+          data-reveal
+          className="surface-card mt-8 rounded-2xl p-7 sm:p-9 lg:mt-10"
+        >
+          <div className="flex flex-col gap-3 border-b border-rule pb-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
+                How I Work · Freelance &amp; White-Label
+              </p>
+              <h3 className="mt-2 font-serif text-xl font-normal tracking-tight text-ink sm:text-2xl">
+                Built for direct clients and behind-the-scenes agency delivery.
+              </h3>
+            </div>
+            <a
+              href="#contact"
+              className="shrink-0 font-mono text-xs text-secondary transition-colors hover:text-accent"
+            >
+              Start a conversation ↓
+            </a>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {workflowHighlights.map((item) => (
+              <div key={item.index} className="space-y-2">
+                <span className="font-mono text-[11px] tracking-[0.14em] text-accent">
+                  {item.index}
+                </span>
+                <h4 className="text-sm font-medium text-ink">{item.title}</h4>
+                <p className="text-xs leading-[1.7] text-secondary">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

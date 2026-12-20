@@ -15,8 +15,15 @@ export function SelectedWork() {
   );
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
+  const populatedCategories = projectCategories.filter(
+    (category) =>
+      category.id === "all" ||
+      projects.some((project) => project.category === category.id)
+  );
+  const showCategoryTabs = populatedCategories.length > 2;
+
   const visibleProjects =
-    activeCategory === "all"
+    !showCategoryTabs || activeCategory === "all"
       ? projects
       : projects.filter((project) => project.category === activeCategory);
 
@@ -46,31 +53,33 @@ export function SelectedWork() {
             </p>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Filter projects by category"
-            className="inline-flex shrink-0 flex-wrap gap-1.5 self-start rounded-2xl border border-rule bg-surface p-1.5 sm:flex-nowrap sm:rounded-full"
-          >
-            {projectCategories.map((category) => {
-              const isSelected = activeCategory === category.id;
-              return (
-                <button
-                  key={category.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveCategory(category.id)}
-                  className={`whitespace-nowrap rounded-full px-4 py-2 font-mono text-xs transition-colors duration-200 ${
-                    isSelected
-                      ? "bg-accent font-medium text-accentInk"
-                      : "text-secondary hover:text-ink"
-                  }`}
-                >
-                  {category.label}
-                </button>
-              );
-            })}
-          </div>
+          {showCategoryTabs && (
+            <div
+              role="tablist"
+              aria-label="Filter projects by category"
+              className="inline-flex shrink-0 flex-wrap gap-1.5 self-start rounded-2xl border border-rule bg-surface p-1.5 sm:flex-nowrap sm:rounded-full"
+            >
+              {populatedCategories.map((category) => {
+                const isSelected = activeCategory === category.id;
+                return (
+                  <button
+                    key={category.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveCategory(category.id)}
+                    className={`whitespace-nowrap rounded-full px-4 py-2 font-mono text-xs transition-colors duration-200 ${
+                      isSelected
+                        ? "bg-accent font-medium text-accentInk"
+                        : "text-secondary hover:text-ink"
+                    }`}
+                  >
+                    {category.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {visibleProjects.length > 0 ? (
