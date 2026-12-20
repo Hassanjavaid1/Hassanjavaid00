@@ -57,8 +57,6 @@ export const profile = {
   role: "Full Stack Developer",
   availability: "Open to work",
   email: "hassanjavaid159@gmail.com",
-  whatsappMessage:
-    "Hi Hassan, I visited your portfolio and would like to discuss a project.",
   github: "https://github.com/Hassanjavaid1",
   linkedin: "https://www.linkedin.com/in/hassan-javaid159/",
   linkedinLabel: "LinkedIn @hassan-javaid159",
@@ -68,18 +66,6 @@ export const profile = {
   intro:
     "I build React and Next.js interfaces, Node.js and MySQL backends, and responsive WordPress sites for founders, teams, and agencies.",
 };
-
-export function getWhatsAppUrl(): string | null {
-  const number = (
-    process.env.NEXT_WHATSAPP_NUMBER ??
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ??
-    ""
-  ).replace(/\D/g, "");
-  if (!number) return null;
-  return `https://wa.me/${number}?text=${encodeURIComponent(
-    profile.whatsappMessage
-  )}`;
-}
 
 export const projectCategories: { id: "all" | ProjectCategory; label: string }[] = [
   { id: "all", label: "All Work" },
