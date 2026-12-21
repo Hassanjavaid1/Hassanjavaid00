@@ -7,23 +7,42 @@ type ProjectImageSliderProps = {
   slides: ProjectSlide[];
   projectName: string;
   enableHoverZoom?: boolean;
+  autoPlayMs?: number;
 };
 
 export function ProjectImageSlider({
   slides,
   projectName,
   enableHoverZoom = false,
+  autoPlayMs = 4000,
 }: ProjectImageSliderProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
+
+  const count = slides.length;
+  const safeIndex = activeIndex < count ? activeIndex : 0;
+  const current = slides[safeIndex];
 
   useEffect(() => {
     setActiveIndex(0);
   }, [slides]);
 
-  const count = slides.length;
-  const safeIndex = activeIndex < count ? activeIndex : 0;
-  const current = slides[safeIndex];
+  useEffect(() => {
+    if (count <= 1 || isPaused) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % count);
+    }, autoPlayMs);
+
+    return () => window.clearInterval(timer);
+  }, [count, isPaused, autoPlayMs]);
 
   if (!current) return null;
 
@@ -36,10 +55,12 @@ export function ProjectImageSlider({
   };
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    setIsPaused(true);
     touchStartX.current = e.touches[0]?.clientX ?? null;
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    setIsPaused(false);
     if (touchStartX.current === null || count <= 1) return;
     const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
     const delta = touchStartX.current - endX;
@@ -65,6 +86,10 @@ export function ProjectImageSlider({
       className="overflow-hidden rounded-xl border border-rule bg-canvas"
       tabIndex={count > 1 ? 0 : undefined}
       onKeyDown={handleKeyDown}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
       role={count > 1 ? "region" : undefined}
       aria-roledescription={count > 1 ? "carousel" : undefined}
       aria-label={count > 1 ? `${projectName} screenshots` : undefined}
@@ -75,7 +100,7 @@ export function ProjectImageSlider({
         onTouchEnd={handleTouchEnd}
       >
         <div
-          className="flex transition-transform duration-500 ease-out"
+          className="flex transition-transform duration-700 ease-out"
           style={{ transform: `translateX(-${safeIndex * 100}%)` }}
         >
           {slides.map((slide, idx) => (
@@ -93,52 +118,6 @@ export function ProjectImageSlider({
             </div>
           ))}
         </div>
-
-        {count > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={goPrev}
-              aria-label={`Previous ${projectName} slide`}
-              className="absolute left-3 top-1/2 z-10 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur-sm transition-all duration-200 hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:opacity-80 sm:group-hover:opacity-100"
-            >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-            </button>
-
-            <button
-              type="button"
-              onClick={goNext}
-              aria-label={`Next ${projectName} slide`}
-              className="absolute right-3 top-1/2 z-10 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur-sm transition-all duration-200 hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:opacity-80 sm:group-hover:opacity-100"
-            >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-          </>
-        )}
       </div>
 
       {count > 1 && (
