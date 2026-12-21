@@ -8,6 +8,12 @@ export type ProjectCaseStudy = {
   deployment: string;
 };
 
+export type ProjectSlide = {
+  src: string;
+  alt: string;
+  label: string;
+};
+
 export type Project = {
   id: string;
   index: string;
@@ -18,6 +24,7 @@ export type Project = {
   summary: string;
   image: string;
   alt: string;
+  slides?: ProjectSlide[];
   stack: string[];
   liveUrl?: string;
   repoUrl?: string;
@@ -85,6 +92,23 @@ export const projects: Project[] = [
       "Concept build for a residential solar and home battery brand featuring a multi-currency savings calculator, 4-step quote configurator, and 24/7 power-flow simulator.",
     image: "/projects/edgesolar.png",
     alt: "Edge Solar homepage showing floating frosted-glass navigation, golden-hour solar installer hero, and electric lime estimate CTAs",
+    slides: [
+      {
+        src: "/projects/edgesolar.png",
+        alt: "Edge Solar homepage showing floating frosted-glass navigation, golden-hour solar installer hero, and electric lime estimate CTAs",
+        label: "Hero & Trust Architecture",
+      },
+      {
+        src: "/projects/edgesolar-calculator.jpg",
+        alt: "Edge Solar interactive PKR savings calculator and residential solar package tiers",
+        label: "Interactive Savings Calculator",
+      },
+      {
+        src: "/projects/edgesolar-estimate.jpg",
+        alt: "Edge Solar 4-step system configurator paired with a live system preview card and WhatsApp quote CTA",
+        label: "4-Step Quote Configurator",
+      },
+    ],
     stack: [
       "Next.js",
       "React",
@@ -113,8 +137,69 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "imaginghub",
+    id: "clear-smile",
     index: "02",
+    name: "ClearSmile Dental",
+    category: "custom",
+    categoryLabel: "Custom Development",
+    tagline:
+      "Conversion-focused dental & aesthetic clinic platform with drag-to-compare smile gallery and 3-step WhatsApp booking.",
+    summary:
+      "Multi-page clinical website built for dental and aesthetic practices featuring an interactive before/after smile slider, live PKR/USD fee guide, 3-step Zod-backed appointment scheduler, and Dentist JSON-LD SEO.",
+    image: "/projects/clearsmile-hero.jpg",
+    alt: "ClearSmile Dental homepage hero featuring deep navy utility bar, calm clinical photography, Google rating badge, and new-patient smile assessment offer card",
+    slides: [
+      {
+        src: "/projects/clearsmile-hero.jpg",
+        alt: "ClearSmile Dental homepage hero with deep navy utility bar, dentist consultation photography, Google rating badge, and new-patient offer card",
+        label: "Hero & New-Patient Offer",
+      },
+      {
+        src: "/projects/clearsmile-before-after.jpg",
+        alt: "Interactive drag-to-compare before and after smile gallery showing porcelain veneers transformation and clinical case details",
+        label: "Before / After Smile Slider",
+      },
+      {
+        src: "/projects/clearsmile-pricing.jpg",
+        alt: "Transparent PKR and USD treatment fee guide table paired with the dark navy New Patient Smile Assessment offer card",
+        label: "Transparent Fee Guide",
+      },
+      {
+        src: "/projects/clearsmile-booking.jpg",
+        alt: "Three-step online dental appointment scheduler with treatment selector and instant WhatsApp confirmation flow",
+        label: "3-Step Online Booking",
+      },
+    ],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Zod",
+      "Next.js API Routes",
+      "JSON-LD SEO",
+    ],
+    liveUrl: "https://clearsmile-clinic.vercel.app/",
+    repoUrl: "https://github.com/Hassanjavaid1/ClearSmile",
+    caseStudy: {
+      overview:
+        "Concept Build · Healthcare & Local Lead Generation. ClearSmile Dental is a light-mode, clinical-trust website engineered to convert anxious first-time visitors into booked appointments while serving as a rapidly rebrandable architecture for dental practices and performance agencies.",
+      problem:
+        "Most dental and aesthetic clinic websites hide pricing behind 'Call Us', rely on outdated stock templates with broken mobile navigation, and bury booking behind 10-field forms—causing mobile visitors to bounce before inquiring.",
+      architecture:
+        "Built with Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4 across six routes (/, /treatments, /results, /doctors, /book, /contact). Centralized brand, branch, offer, and WhatsApp helpers in lib/site-config.ts enable 60-second white-label rebranding, paired with Zod-validated POST /api/book and /api/contact routes, Dentist JSON-LD schema, and automatic sitemap/robots generation.",
+      highlights: [
+        "Interactive pointer- and keyboard-accessible Before & After Smile Gallery with pixel-aligned photography across Porcelain Veneers, Laser Whitening, and Aligners, complete with visit counts and treating specialist context.",
+        "Transparent PKR/USD Fee Guide synced globally via React Context alongside a designed New Patient Smile Assessment offer card and numbered hairline-rule treatment accordion.",
+        "3-step appointment scheduler (Treatment → Branch/Specialist/Time Slot → Patient Details) backed by Zod server validation, returning a CS-2026-XXXX booking reference and a 1-tap pre-filled WhatsApp confirmation link.",
+        "Mobile-first conversion architecture with a slim Navy utility bar (rating, live hours, click-to-call) and a fixed mobile Call / WhatsApp / Book bar engineered for sub-2.5s LCP.",
+      ],
+      deployment: "Full-stack Next.js 16 App Router & API Routes deployed on Vercel",
+    },
+  },
+  {
+    id: "imaginghub",
+    index: "03",
     name: "ImagingHub",
     category: "custom",
     categoryLabel: "Custom Development",

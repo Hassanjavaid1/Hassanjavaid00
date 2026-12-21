@@ -8,6 +8,7 @@ import {
   type ProjectCategory,
 } from "../data/portfolio";
 import { CaseStudyModal } from "./CaseStudyModal";
+import { ProjectImageSlider } from "./ProjectImageSlider";
 
 export function SelectedWork() {
   const [activeCategory, setActiveCategory] = useState<"all" | ProjectCategory>(
@@ -84,22 +85,24 @@ export function SelectedWork() {
 
         {visibleProjects.length > 0 ? (
           <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
-            {visibleProjects.map((project) => (
-              <article
-                key={project.id}
-                data-reveal
-                className="surface-card surface-card-interactive group flex flex-col overflow-hidden rounded-2xl"
-              >
-                <div className="border-b border-rule bg-canvas/70 p-4 sm:p-5">
-                  <div className="overflow-hidden rounded-xl border border-rule bg-canvas">
-                    <img
-                      src={project.image}
-                      alt={project.alt}
-                      loading="lazy"
-                      className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            {visibleProjects.map((project) => {
+              const slides = project.slides?.length
+                ? project.slides
+                : [{ src: project.image, alt: project.alt, label: "" }];
+
+              return (
+                <article
+                  key={project.id}
+                  data-reveal
+                  className="surface-card surface-card-interactive group flex flex-col overflow-hidden rounded-2xl"
+                >
+                  <div className="border-b border-rule bg-canvas/70 p-4 sm:p-5">
+                    <ProjectImageSlider
+                      slides={slides}
+                      projectName={project.name}
+                      enableHoverZoom
                     />
                   </div>
-                </div>
 
                 <div className="flex flex-1 flex-col p-7 sm:p-9">
                   <div>
@@ -175,7 +178,8 @@ export function SelectedWork() {
                   </div>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         ) : (
           <div className="surface-card mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl p-8 sm:flex-row sm:items-center sm:p-10">

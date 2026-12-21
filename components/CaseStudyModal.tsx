@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { Project } from "../data/portfolio";
+import { ProjectImageSlider } from "./ProjectImageSlider";
 
 type CaseStudyModalProps = {
   project: Project | null;
@@ -30,6 +31,10 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
   }, [project, onClose]);
 
   if (!project) return null;
+
+  const slides = project.slides?.length
+    ? project.slides
+    : [{ src: project.image, alt: project.alt, label: "" }];
 
   return (
     <div
@@ -83,13 +88,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
 
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
           <div className="space-y-6">
-            <div className="overflow-hidden rounded-xl border border-rule bg-canvas">
-              <img
-                src={project.image}
-                alt={project.alt}
-                className="aspect-[16/10] w-full object-cover object-top"
-              />
-            </div>
+            <ProjectImageSlider slides={slides} projectName={project.name} />
 
             <div className="rounded-xl border border-rule bg-canvas p-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
