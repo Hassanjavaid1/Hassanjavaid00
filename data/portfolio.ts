@@ -87,53 +87,46 @@ export const projects: Project[] = [
     name: "Edge Solar",
     category: "custom",
     categoryLabel: "Custom Development",
-    tagline: "Residential solar & LFP battery platform with live savings calculator.",
+    tagline:
+      "Solar installer concept site with a savings calculator and 4-step quote flow.",
     summary:
-      "Concept build for a residential solar and home battery brand featuring a multi-currency savings calculator, 4-step quote configurator, and 24/7 power-flow simulator.",
+      "Concept build for a residential solar installer featuring a PKR/USD/EUR/GBP savings calculator, 4-step quote configurator, and pre-filled WhatsApp inquiry links.",
     image: "/projects/edgesolar.png",
-    alt: "Edge Solar homepage showing floating frosted-glass navigation, golden-hour solar installer hero, and electric lime estimate CTAs",
+    alt: "Edge Solar homepage showing top navigation, solar installer hero, and estimate CTAs",
     slides: [
       {
         src: "/projects/edgesolar.png",
-        alt: "Edge Solar homepage showing floating frosted-glass navigation, golden-hour solar installer hero, and electric lime estimate CTAs",
-        label: "Hero & Trust Architecture",
+        alt: "Edge Solar homepage showing top navigation, solar installer hero, and estimate CTAs",
+        label: "Homepage",
       },
       {
         src: "/projects/edgesolar-calculator.jpg",
         alt: "Edge Solar interactive PKR savings calculator and residential solar package tiers",
-        label: "Interactive Savings Calculator",
+        label: "Savings Calculator",
       },
       {
         src: "/projects/edgesolar-estimate.jpg",
         alt: "Edge Solar 4-step system configurator paired with a live system preview card and WhatsApp quote CTA",
-        label: "4-Step Quote Configurator",
+        label: "4-Step Quote Flow",
       },
     ],
-    stack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Zod",
-      "Next.js API Routes",
-      "JSON-LD SEO",
-    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zod"],
     liveUrl: "https://edgesolar.vercel.app/",
     repoUrl: "https://github.com/Hassanjavaid1/edgeSolar",
     caseStudy: {
       overview:
-        "Concept Build · Clean Energy & Home Services. Edge Solar is a conversion-focused multi-page marketing and lead-generation site designed to turn residential visitors into qualified solar and battery consultation bookings.",
+        "Concept build for a residential solar and battery installer. Lets homeowners estimate system size, payback period, and savings before sending their quote details over WhatsApp.",
       problem:
-        "Most local energy and home-service sites rely on slow static brochures and generic contact forms, forcing homeowners to call just to understand rough system sizing or battery backup value.",
+        "Most local solar websites are static brochures with generic contact forms, forcing visitors to call just to get a rough kW size or cost estimate.",
       architecture:
-        "Built with Next.js App Router, TypeScript, and Tailwind CSS across six dedicated routes (/, /solutions, /installations, /estimate, /about, /contact), backed by Zod-validated Next.js API Route Handlers (/api/estimate, /api/contact), next/image optimization, sitemap/robots generation, and HomeAndConstructionBusiness JSON-LD.",
+        "Six-route Next.js App Router site (/, /solutions, /installations, /estimate, /about, /contact) in TypeScript and Tailwind CSS. Form payloads are validated with Zod in /api/estimate and /api/contact routes, with centralized brand and WhatsApp helpers in lib/site-config.ts plus JSON-LD and sitemap/robots.",
       highlights: [
-        "Interactive Solar + Battery Savings Calculator with live USD/EUR/GBP currency switching, monthly bill slider, battery toggle, and instant kW sizing, bill-offset, and 25-year savings projections.",
-        "4-step glassmorphic Estimate Configurator synced live to a System Preview card with animated SVG energy-flow routing and instant server-side proposal confirmation.",
-        "Interactive 24/7 Power Flow Simulator on /solutions demonstrating Sunny Day, Evening Peak, and 0ms Grid Outage switchover scenarios.",
-        "Filterable residential installations showcase with engineering spec modals and an interactive FAQ accordion.",
+        "Savings calculator defaulting to PKR with USD/EUR/GBP switching, bill slider, battery toggle, kW sizing, payback years, and 25-year savings estimate.",
+        "4-step quote configurator synced to a live system preview card, returning a validated reference ID and a pre-filled WhatsApp quote link.",
+        "Interactive 24/7 power-flow simulator on /solutions showing daytime solar, evening peak, and grid outage backup modes.",
+        "Filterable residential installations gallery with spec modals and an FAQ accordion.",
       ],
-      deployment: "Full-stack Next.js App Router & API Routes deployed on Vercel",
+      deployment: "Next.js frontend & API routes deployed on Vercel",
     },
   },
   {
@@ -143,58 +136,50 @@ export const projects: Project[] = [
     category: "custom",
     categoryLabel: "Custom Development",
     tagline:
-      "Conversion-focused dental & aesthetic clinic platform with drag-to-compare smile gallery and 3-step WhatsApp booking.",
+      "Dental clinic concept site with a before/after slider, fee guide, and WhatsApp booking.",
     summary:
-      "Multi-page clinical website built for dental and aesthetic practices featuring an interactive before/after smile slider, live PKR/USD fee guide, 3-step Zod-backed appointment scheduler, and Dentist JSON-LD SEO.",
+      "Concept build for a dental and aesthetic clinic featuring a before/after smile slider, PKR/USD treatment fee guide, and a 3-step appointment request flow with WhatsApp confirmation.",
     image: "/projects/clearsmile-hero.jpg",
-    alt: "ClearSmile Dental homepage hero featuring deep navy utility bar, calm clinical photography, Google rating badge, and new-patient smile assessment offer card",
+    alt: "ClearSmile Dental homepage hero with top utility bar, dentist consultation photo, rating badge, and new-patient offer card",
     slides: [
       {
         src: "/projects/clearsmile-hero.jpg",
-        alt: "ClearSmile Dental homepage hero with deep navy utility bar, dentist consultation photography, Google rating badge, and new-patient offer card",
-        label: "Hero & New-Patient Offer",
+        alt: "ClearSmile Dental homepage hero with top utility bar, dentist consultation photo, rating badge, and new-patient offer card",
+        label: "Homepage & Offer",
       },
       {
         src: "/projects/clearsmile-before-after.jpg",
-        alt: "Interactive drag-to-compare before and after smile gallery showing porcelain veneers transformation and clinical case details",
-        label: "Before / After Smile Slider",
+        alt: "Interactive drag-to-compare before and after smile gallery showing porcelain veneers results and case details",
+        label: "Before / After Slider",
       },
       {
         src: "/projects/clearsmile-pricing.jpg",
-        alt: "Transparent PKR and USD treatment fee guide table paired with the dark navy New Patient Smile Assessment offer card",
-        label: "Transparent Fee Guide",
+        alt: "PKR and USD treatment fee guide table paired with the New Patient Smile Assessment offer card",
+        label: "Treatment Fee Guide",
       },
       {
         src: "/projects/clearsmile-booking.jpg",
-        alt: "Three-step online dental appointment scheduler with treatment selector and instant WhatsApp confirmation flow",
-        label: "3-Step Online Booking",
+        alt: "Three-step online dental appointment request flow with treatment selector and WhatsApp confirmation link",
+        label: "3-Step Booking Flow",
       },
     ],
-    stack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Zod",
-      "Next.js API Routes",
-      "JSON-LD SEO",
-    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zod"],
     liveUrl: "https://clearsmile-clinic.vercel.app/",
     repoUrl: "https://github.com/Hassanjavaid1/ClearSmile",
     caseStudy: {
       overview:
-        "Concept Build · Healthcare & Local Lead Generation. ClearSmile Dental is a light-mode, clinical-trust website engineered to convert anxious first-time visitors into booked appointments while serving as a rapidly rebrandable architecture for dental practices and performance agencies.",
+        "Concept build for a dental and aesthetic clinic. Shows upfront treatment pricing, before/after comparisons, and a short booking flow that hands off directly to WhatsApp.",
       problem:
-        "Most dental and aesthetic clinic websites hide pricing behind 'Call Us', rely on outdated stock templates with broken mobile navigation, and bury booking behind 10-field forms—causing mobile visitors to bounce before inquiring.",
+        "Most clinic websites hide treatment fees behind 'Call Us', break on mobile, and use long contact forms that push visitors away before they inquire.",
       architecture:
-        "Built with Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4 across six routes (/, /treatments, /results, /doctors, /book, /contact). Centralized brand, branch, offer, and WhatsApp helpers in lib/site-config.ts enable 60-second white-label rebranding, paired with Zod-validated POST /api/book and /api/contact routes, Dentist JSON-LD schema, and automatic sitemap/robots generation.",
+        "Six-route Next.js App Router site (/, /treatments, /results, /doctors, /book, /contact) in TypeScript and Tailwind CSS. Uses React Context for PKR/USD pricing sync, centralized clinic config in lib/site-config.ts, Zod-validated /api/book and /api/contact routes, and Dentist JSON-LD metadata.",
       highlights: [
-        "Interactive pointer- and keyboard-accessible Before & After Smile Gallery with pixel-aligned photography across Porcelain Veneers, Laser Whitening, and Aligners, complete with visit counts and treating specialist context.",
-        "Transparent PKR/USD Fee Guide synced globally via React Context alongside a designed New Patient Smile Assessment offer card and numbered hairline-rule treatment accordion.",
-        "3-step appointment scheduler (Treatment → Branch/Specialist/Time Slot → Patient Details) backed by Zod server validation, returning a CS-2026-XXXX booking reference and a 1-tap pre-filled WhatsApp confirmation link.",
-        "Mobile-first conversion architecture with a slim Navy utility bar (rating, live hours, click-to-call) and a fixed mobile Call / WhatsApp / Book bar engineered for sub-2.5s LCP.",
+        "Pointer- and keyboard-accessible before/after smile slider covering veneers, whitening, and aligners with visit counts and treating specialist details.",
+        "PKR/USD treatment fee guide synced across pages alongside a new-patient assessment offer and expandable treatment list.",
+        "3-step booking flow (treatment, branch/doctor/slot, patient details) validated with Zod, returning a reference ID and a pre-filled WhatsApp confirmation link.",
+        "Sticky mobile Call / WhatsApp / Book bar and top utility bar with clinic hours and click-to-call.",
       ],
-      deployment: "Full-stack Next.js 16 App Router & API Routes deployed on Vercel",
+      deployment: "Next.js frontend & API routes deployed on Vercel",
     },
   },
   {
@@ -305,14 +290,14 @@ export const experience: ExperienceItem[] = [
     role: "Full Stack Developer",
     dates: "Oct 2025 – Aug 2026",
     summary:
-      "Worked as a full-stack developer on the Spark membership revamp, taking it from design through development.",
+      "Took the Spark membership revamp from design through full-stack implementation.",
   },
   {
     company: "CBS Pakistan",
     role: "Frontend Developer Intern",
     dates: "Nov 2024 – Feb 2025",
     summary:
-      "Worked as a frontend developer intern on the company website.",
+      "Built and maintained the frontend of the company website.",
   },
 ];
 

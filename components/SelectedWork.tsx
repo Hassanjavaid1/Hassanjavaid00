@@ -50,7 +50,8 @@ export function SelectedWork() {
               Selected <em className="italic text-accent">work</em>.
             </h2>
             <p className="mt-4 text-base leading-[1.7] text-secondary sm:text-lg">
-              Deployed full-stack web applications and technical case studies.
+              Deployed web apps and concept builds, with live demos and source
+              code.
             </p>
           </div>
 

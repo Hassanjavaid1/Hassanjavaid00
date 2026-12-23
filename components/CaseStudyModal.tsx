@@ -128,7 +128,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
 
             <div>
               <h4 className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
-                Problem Solved
+                The Problem
               </h4>
               <p className="mt-2.5 text-[15px] leading-[1.75] text-secondary">
                 {project.caseStudy.problem}
@@ -174,7 +174,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accentInk transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
             >
-              <span>Visit Live App</span>
+              <span>Visit Live Site</span>
               <span aria-hidden="true">↗</span>
             </a>
           )}
